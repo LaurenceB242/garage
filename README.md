@@ -30,7 +30,7 @@ Commande bdd symfo <br>
 php bin/console doctrine:database:create -> (ensuite pour crée la bdd)<br>
 
 mettre sur shéma où papier l'idée des tables et champs<br>
-![Schéma des tables et champs](./Voiture.png)
+![Schéma des tables et champs](./docs/Voiture.png)
 
 Commande Entity (pour crée les champs et tables de données)<br>
 
@@ -72,13 +72,26 @@ entity : C'est la représentation d'une voiture en code PHP. <br>
 * `prénom` (string)
 
 Entrer les tables et champs sur symfony<br>
-![tables et champs symfo](./entity.png)
+![tables et champs symfo](./docs/entity.png)
 
 Crée une relation entre 2 tables<br>
-![relation symfo](./relation.png)
+![relation symfo](./docs/relation.png)
 
 Crée une table user<br>
-![user symfo](./user.png)
+![user symfo](./docs/user.png)
+
+Générer une migration<br>
+php bin/console make:migration <br>
+
+Crée les tables dans mysql et wamp<br>
+php bin/console doctrine:migrations:migrate<br>
+
+Résultat après ses commandes<br>
+![export bdd](./docs/exportbdd.pnguser.png)
+![voiture vide](./docs/voiturevide.png)
+![galerie vide](./docs/galerievide.png)
+![user vide](./docs/uservide.png)
+
 
 
 
