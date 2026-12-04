@@ -4,13 +4,13 @@ crée le projet web avec : symfony new garage --version="7.4.*" --webapp
 
 cd garage et code . pour entrer dans le bon fichier de code
 
-Mes installations :
+Mes installations : <br>
 
-composer require symfony/webpack-encore-bundle symfony/ux-turbo symfony/stimulus-bundle
-npm install
-npm install bootstrap@v5.3.9
-npm install bootstrap-icons --save-dev
-composer install
-composer require symfony/rate-limiter
+composer require symfony/webpack-encore-bundle symfony/ux-turbo symfony/stimulus-bundle <br>
+npm install <br>
+npm install bootstrap@v5.3.9 <br>
+npm install bootstrap-icons --save-dev <br>
+composer install <br>
+composer require symfony/rate-limiter <br>
 
 
