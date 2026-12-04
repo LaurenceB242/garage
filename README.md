@@ -12,7 +12,8 @@ npm install <br>
 npm install bootstrap@v5.3.9 <br>
 npm install bootstrap-icons --save-dev <br>
 composer install <br>
-composer require symfony/rate-limiter <br>
+composer require symfony/rate-limiter <br> 
+composer require --dev orm-fixtures fakerphp/faker <br>
 
 <hr>
 Commande Git<br>
@@ -86,11 +87,36 @@ php bin/console make:migration <br>
 Crée les tables dans mysql et wamp<br>
 php bin/console doctrine:migrations:migrate<br>
 
-Résultat après ses commandes
-![export bdd](./docs/exportbdd.pnguser.png)
-![voiture vide](./docs/voiturevide.png)
-![galerie vide](./docs/galerievide.png)
-![user vide](./docs/uservide.png)
+Permet vérifier que mon mapping et la base de donnée fonctionne<br>
+php bin/console doctrine:schema:validate<br>
+
+Résultat après ses commandes<br>
+![export bdd](./docs/exportbdd.pnguser.png)<br>
+![voiture vide](./docs/voiturevide.png)<br>
+![galerie vide](./docs/galerievide.png)<br>
+![user vide](./docs/uservide.png)<br>
+<hr>
+
+jeux de fausses données <br>
+php bin/console make:fixtures -> crée <br>
+php bin/console doctrine:fixtures:load -> chargé les fausses données en bdd <br>
+
+modif pour crée les fausses données dans DataFixtures/AppFixtures <br>
+![code fixtures](./docs/codeFixtures.png)<br>
+
+la partie créations données voitures <br>
+![fixtures voitures](./docs/fixturesVoitures.png)<br>
+
+la partie créations données galerie <br>
+![fixtures voitures](./docs/fixturesGalerie.png)<br>
+
+la partie créations données users <br>
+![fixtures voitures](./docs/fixturesUsers.png)<br>
+
+la partie créations données admin <br>
+![fixtures voitures](./docs/fixtureAdmin.png)<br>
+
+
 
 
 
