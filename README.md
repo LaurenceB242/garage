@@ -34,6 +34,48 @@ mettre sur shéma où papier l'idée des tables et champs<br>
 
 Commande Entity (pour crée les champs et tables de données)<br>
 
+php bin/console make:entity Voiture -> crée la table voiture avec un fichier entity Voiture.php et un répository pour VoitureRepository<br>
+
+repository : C'est la classe chargée de faire les recherches et requêtes en base de données pour l'entité <br>
+
+entity : C'est la représentation d'une voiture en code PHP. <br>
+
+!!! Jamais mettre id dans les champs car symfo le met automatiquement
+
+### Voiture
+* `id` (integer, clé primaire auto)
+* `marque` (string)
+* `modele` (string)
+* `imageCover` (string)
+* `km` (integer)
+* `prix` (integer)
+* `nbProprietaires` (integer)
+* `cylindre` (integer)
+* `puissance` (integer)
+* `carburant` (string)
+* `anneeCirculation` (integer)
+* `transmission` (string)
+* `description` (text)
+* `options` (text)
+
+### Galerie
+* `id` (integer, clé primaire auto)
+* `path` (string)
+* `voiture` (relation ManyToOne vers Voiture -> colonne `voiture_id`)
+
+### User
+* `id` (integer, clé primaire auto)
+* `email` (string)
+* `roles` (json)
+* `password` (string)
+* `nom` (string)
+* `prénom` (string)
+
+Entrer les tables et champs sur symfony<br>
+![tables et champs symfo](./entity.png)
+
+Crée une relation entre 2 tables<br>
+![relation symfo](./relation.png)
 
 
 
