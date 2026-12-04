@@ -86,7 +86,7 @@ php bin/console make:migration <br>
 Crée les tables dans mysql et wamp<br>
 php bin/console doctrine:migrations:migrate<br>
 
-Résultat après ses commandes<br>
+Résultat après ses commandes
 ![export bdd](./docs/exportbdd.pnguser.png)
 ![voiture vide](./docs/voiturevide.png)
 ![galerie vide](./docs/galerievide.png)
