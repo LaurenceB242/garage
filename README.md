@@ -1,6 +1,7 @@
 Commenter mes étapes symfony
 
 crée le projet web avec : symfony new garage --version="7.4.*" --webapp
+
 cd garage et code . pour entrer dans le bon fichier de code
 
 Mes installations :
