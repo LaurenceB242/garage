@@ -77,6 +77,9 @@ Entrer les tables et champs sur symfony<br>
 Crée une relation entre 2 tables<br>
 ![relation symfo](./relation.png)
 
+Crée une table user<br>
+![user symfo](./user.png)
+
 
 
 
