@@ -1,20 +1,18 @@
 {% extends 'base.html.twig' %}
+{% set nav_class = 'nav-transparent' %}
 
-{% block title %}Garage{% endblock %}
+{% block title %}Accueil{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+<section class="hero">
+    <video autoplay muted loop playsinline>
+        <source src="{{ asset('videos/video.mp4') }}" type="video/mp4">
+    </video>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/laure/Desktop/garage/garage/src/Controller/HomeController.php</code></li>
-        <li>Your template at <code>C:/Users/laure/Desktop/garage/garage/templates/home/index.html.twig</code></li>
-    </ul>
-</div>
+    <div class="container hero-content">
+        <h1 class="display-3 fw-bold">Bienvenue chez Auto Solutions</h1>
+        <p class="lead col-lg-7">Vous trouverez des voitures entretenue, contrôlés et comme neuve.</p>
+        <a href="{{ path('catalogue') }}" class="btn btn-light btn-lg rounded-pill px-4 text-uppercase">Voir nos voitures en vente</a>
+    </div>
+</section>
 {% endblock %}

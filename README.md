@@ -92,7 +92,7 @@ Permet vérifier que mon mapping et la base de donnée fonctionne<br>
 php bin/console doctrine:schema:validate<br>
 
 Résultat après ses commandes<br>
-![export bdd](./docs/exportbdd.pnguser.png)<br>
+(./docs/exportbdd.pnguser.png)<br>
 ![voiture vide](./docs/voiturevide.png)<br>
 ![galerie vide](./docs/galerievide.png)<br>
 ![user vide](./docs/uservide.png)<br>
