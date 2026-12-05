@@ -14,6 +14,7 @@ npm install bootstrap-icons --save-dev <br>
 composer install <br>
 composer require symfony/rate-limiter <br> 
 composer require --dev orm-fixtures fakerphp/faker <br>
+composer require logger -> met à jour les fichiers composer.json et composer.lock, puis place le code dans le dossier vendor/<br>
 
 <hr>
 Commande Git<br>
@@ -115,6 +116,19 @@ la partie créations données users <br>
 
 la partie créations données admin <br>
 ![fixtures voitures](./docs/fixtureAdmin.png)<br>
+
+Vérification de ce qe contient nôtre projet<br>
+php bin/console about<br>
+![about](./docs/about.png)<br>
+Toute les commandes et debug<br>
+php bin/console<br>
+<hr>
+Créations des pages<br>
+
+d'abord on va crée un controller<br>
+php bin/console make:controller HomeController<br>
+Sa me crée le controller avec un router et une templates avec ma view<br>
+
 
 
 
