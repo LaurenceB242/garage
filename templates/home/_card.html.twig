@@ -1,0 +1,23 @@
+{% set photo = voiture.galeries|first %}
+
+<div class="card h-100 shadow-sm">
+    {% if photo %}
+        <div class="ratio ratio-4x3">
+            <img src="{{ asset('uploads/' ~ photo.path) }}"
+                 class="card-img-top object-fit-cover"
+                 alt="{{ voiture.marque }} {{ voiture.modele }}">
+        </div>
+    {% else %}
+        <div class="ratio ratio-4x3 bg-secondary-subtle d-flex align-items-center justify-content-center text-muted">
+            Pas d'image
+        </div>
+    {% endif %}
+
+    <div class="card-body d-flex flex-column">
+        <h5 class="card-title">{{ voiture.marque }} {{ voiture.modele }}</h5>
+        <p class="card-text text-muted small mb-1">Kilométrage : {{ voiture.km|number_format(0, ',', ' ') }} km</p>
+        <p class="card-text text-muted small">Année : {{ voiture.anneeCirculation }}</p>
+        <p class="fs-5 fw-bold text-primary mt-auto">{{ voiture.prix|number_format(0, ',', ' ') }} €</p>
+        <a href="{{ path('voiture_show', {id: voiture.id}) }}" class="btn btn-outline-primary btn-sm">Voir les détails</a>
+    </div>
+</div>

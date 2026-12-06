@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+{% set nav_class = 'nav-transparent nav-glass' %}
+
+{% block title %}Catalogue{% endblock %}
+
+{% block body %}
+<section class="page-content bg-light">
+    <div class="container">
+        <h1 class="mb-1">Nos véhicules disponibles</h1>
+
+        <div class="row g-4">
+            {% for voiture in voitures %}
+                <div class="col-12 col-md-6 col-lg-4">
+                    {% include 'home/_card.html.twig' with { voiture: voiture } %}
+                </div>
+            {% else %}
+                <p class="text-muted">Aucun véhicule pour le moment.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

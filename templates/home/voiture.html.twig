@@ -1,0 +1,103 @@
+{% extends 'base.html.twig' %}
+{% set nav_class = 'nav-transparent nav-glass' %}
+
+{% block title %}{{ voiture.marque }} {{ voiture.modele }}{% endblock %}
+
+{% block body %}
+<section class="page-content bg-light">
+    <div class="container">
+        <div class="row g-5">
+
+            <div class="col-lg-6">
+                {% if voiture.galeries|length > 0 %}
+                    <div id="voitureCarousel" class="carousel slide thumbs-carousel">
+                        <div class="carousel-inner rounded shadow-sm">
+                            {% for photo in voiture.galeries %}
+                                <div class="carousel-item {{ loop.first ? 'active' : '' }}">
+                                    <div class="ratio ratio-16x9">
+                                        <img src="{{ asset('uploads/' ~ photo.path) }}"
+                                             class="object-fit-cover"
+                                             alt="{{ voiture.marque }} {{ voiture.modele }} - photo {{ loop.index }}">
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        {% if voiture.galeries|length > 1 %}
+                            <button class="carousel-control-prev" type="button" data-bs-target="#voitureCarousel" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon"></span>
+                                <span class="visually-hidden">Précédent</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#voitureCarousel" data-bs-slide="next">
+                                <span class="carousel-control-next-icon"></span>
+                                <span class="visually-hidden">Suivant</span>
+                            </button>
+                        {% endif %}
+
+                        <div class="carousel-indicators thumbs">
+                            {% for photo in voiture.galeries %}
+                                <button type="button"
+                                        data-bs-target="#voitureCarousel"
+                                        data-bs-slide-to="{{ loop.index0 }}"
+                                        class="{{ loop.first ? 'active' : '' }}"
+                                        aria-label="Photo {{ loop.index }}">
+                                    <img src="{{ asset('uploads/' ~ photo.path) }}" alt="">
+                                </button>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="ratio ratio-16x9 bg-secondary-subtle d-flex align-items-center justify-content-center text-muted rounded">
+                        Pas d'image
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="col-lg-6">
+                <h1 class="mb-1">{{ voiture.marque }} {{ voiture.modele }}</h1>
+                <p class="fs-2 fw-bold text-primary mb-4">{{ voiture.prix|number_format(0, ',', ' ') }} €</p>
+
+                <ul class="list-group mb-4">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Kilométrage</span>
+                        <strong>{{ voiture.km|number_format(0, ',', ' ') }} km</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Année de circulation</span>
+                        <strong>{{ voiture.anneeCirculation }}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Carburant</span>
+                        <strong>{{ voiture.carburant ?? '—' }}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Transmission</span>
+                        <strong>{{ voiture.transmission ?? '—' }}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Puissance</span>
+                        <strong>{{ voiture.puissance ?? '—' }} Ch</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Cylindrée</span>
+                        <strong>{{ voiture.cylindre ?? '—' }} cm³</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Nombre de propriétaires</span>
+                        <strong>{{ voiture.nbProprietaires ?? '—' }}</strong>
+                    </li>
+                </ul>
+
+                <h2 class="h5">Description</h2>
+                <p class="text-muted">{{ voiture.description ?? 'Aucune description.' }}</p>
+
+                <h2 class="h5">Équipements et options</h2>
+                <p class="text-muted">{{ voiture.equipements ?? 'Aucun équipement renseigné.' }}</p>
+
+                <a href="{{ path('catalogue') }}" class="btn btn-secondary mt-3">Retour au catalogue</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}
