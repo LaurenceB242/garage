@@ -10,19 +10,18 @@ use Symfony\Component\Routing\Attribute\Route;
 final class HomeController extends AbstractController
 {
     #[Route('/', name: 'home')]
-    public function index(): Response
+    public function index(VoitureRepository $voitureRepository): Response
     {
         return $this->render('home/index.html.twig', [
-            'controller_name' => 'HomeController',
+            'dernieresVoitures' => $voitureRepository->findBy([], ['id' => 'DESC'], 4),
         ]);
     }
-     #[Route('/catalogue', name: 'catalogue')]
+
+    #[Route('/catalogue', name: 'catalogue')]
     public function vente(VoitureRepository $voitureRepository): Response
     {
-        $voitures = $voitureRepository->findAll();
-
         return $this->render('garage/vente.html.twig', [
-            'voitures' => $voitures,
+            'voitures' => $voitureRepository->findAll(),
         ]);
     }
 }

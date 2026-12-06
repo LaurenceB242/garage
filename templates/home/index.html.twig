@@ -15,4 +15,36 @@
         <a href="{{ path('catalogue') }}" class="btn btn-light btn-lg rounded-pill px-4 text-uppercase">Voir nos voitures en vente</a>
     </div>
 </section>
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="mb-4">Nos derniers arrivages</h2>
+
+        <div class="row g-4">
+            {% for voiture in dernieresVoitures %}
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card h-100 shadow-sm">
+                        {% if voiture.imageCover %}
+                            <img src="{{ asset('uploads/voitures/' ~ voiture.imageCover) }}"
+                                 class="card-img-top" alt="{{ voiture.marque }} {{ voiture.modele }}"
+                                 style="height: 180px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">{{ voiture.marque }} {{ voiture.modele }}</h5>
+                            <p class="card-text text-muted small mb-1">Kilométrage : {{ voiture.km|number_format(0, ',', ' ') }} km</p>
+                            <p class="card-text text-muted small">Année : {{ voiture.anneeCirculation }}</p>
+                            <p class="fs-5 fw-bold text-primary mt-auto">{{ voiture.prix|number_format(0, ',', ' ') }} €</p>
+                            <a href="#" class="btn btn-outline-primary btn-sm">Voir les détails</a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <p class="text-muted">Aucune voiture pour le moment.</p>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{{ path('catalogue') }}" class="btn btn-outline-dark">Voir tout le catalogue</a>
+        </div>
+    </div>
+</section>
 {% endblock %}
