@@ -26,5 +26,9 @@
     </main>
 
     {% include "partials/footer.html.twig" %}
+
+    {% block javascripts %}
+        {% block importmap %}{{ importmap(['app', 'nav']) }}{% endblock %}
+    {% endblock %}
 </body>
 </html>

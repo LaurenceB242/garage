@@ -32,36 +32,74 @@
     z-index: 2;
 }
 
-
-.nav-solid {
-    background-color: #212529;
-}
-
-.nav-transparent {
-    background-color: transparent;
-    transition: background-color .3s ease, margin .3s ease,
-                border-radius .3s ease, box-shadow .3s ease;
-}
-
-
-.nav-transparent.nav-scrolled {
-    margin: .75rem 1.5rem;
+#mainNav.nav-transparent {
+    top: .75rem;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: min(1100px, calc(100% - 2rem));
+    padding: .5rem 1rem;
     border-radius: 999px;
-    background-color: rgba(20, 22, 26, .65);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, .35);
+    background: transparent;
 }
 
+#mainNav.nav-transparent > .container {
+    max-width: none;
+    padding: 0 .5rem;
+}
 
-.nav-transparent .navbar-brand,
-.nav-transparent .nav-link {
+#mainNav.nav-transparent::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: rgba(255, 255, 255, .55);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .2);
+    opacity: 0;
+    transition: opacity .5s ease;
+    pointer-events: none;
+}
+
+#mainNav.nav-scrolled::before {
+    opacity: 1;
+}
+
+/* texte : blanc sur le hero, sombre sur le verre */
+#mainNav.nav-transparent .navbar-brand,
+#mainNav.nav-transparent .nav-link {
+    color: #fff;
+    transition: color .5s ease;
+}
+
+#mainNav.nav-scrolled .navbar-brand,
+#mainNav.nav-scrolled .nav-link {
+    color: #212529;
+}
+
+/* burger et bouton Déconnexion lisibles sur le verre */
+#mainNav.nav-scrolled .navbar-toggler {
+    border-color: rgba(0, 0, 0, .3);
+}
+
+#mainNav.nav-scrolled .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+#mainNav.nav-scrolled .btn-outline-light {
+    color: #212529;
+    border-color: #212529;
+}
+
+#mainNav.nav-scrolled .btn-outline-light:hover {
+    background-color: #212529;
     color: #fff;
 }
-.nav-transparent .nav-link {
-    opacity: .85;
-}
-.nav-transparent .nav-link:hover,
-.nav-transparent .nav-link.active {
-    opacity: 1;
+
+@media (max-width: 991.98px) {
+    #mainNav.nav-transparent {
+        border-radius: 1.5rem;
+    }
 }

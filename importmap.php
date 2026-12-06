@@ -35,4 +35,8 @@ return [
         'version' => '5.3.9',
         'type' => 'css',
     ],
+    'nav' => [
+    'path' => './assets/nav.js',
+    'entrypoint' => true,
+    ],
 ];
