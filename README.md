@@ -132,6 +132,7 @@ Sa me crée le controller avec un router et une templates avec ma view<br>
 Création de formulaire notament pour connexion où inscription <br>
 php bin/console make:form -> pour crée un bête formulaire <br>
 php bin/console make:registration-form -> pour crée un formulaire d'inscription préfait<br>
+![inscription form](inscriptionForm.png)
 php bin/console make:security:form-login -> crée un formulaire de connexion complet<br>
 ![connexion form](./docs/connexionForm.png)<br>
 
@@ -139,6 +140,12 @@ Comment marche un formulaire symfo<br>
 On a le formulaire RegistrationFormType.php -> donne la structure du formulaire<br>
 On a le controller RegistrationController.php -> traite le formulaire crée et lit ce qui s'envoie<br>
 On a le template register.html.twig -> il va afficher le formulaire en HTML<br>
+(Pour la connexion non, en préfait on a dossier Security et Controller sans le dossier Form. On sépare exprès pour une question de sécurité)<br>
+
+Pour les formulaires, on a les twig form<br>
+form_start/form_end début où fin d'un formulaire<br>
+form_widget(RegistartionForm) permet d'afficher le code HTML d'un formulaire<br>
+Pour RegistrationFormType on appel ApplicationType pour simplifier les champs à faire pour le formulaire notament pour réutilisé sous plusieurs formulaire pour les labels et attributs<br>
 
 
 
