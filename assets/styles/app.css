@@ -1,3 +1,4 @@
+
 .hero {
     position: relative;
     height: 100vh;
@@ -163,6 +164,19 @@
 .thumbs-carousel .carousel-control-prev,
 .thumbs-carousel .carousel-control-next {
     bottom: 6.25rem;
+}
+body.page-fixed {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.page-login {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    padding: 5.5rem 0 1rem;
 }
 @media (max-width: 991.98px) {
     #mainNav.nav-transparent {

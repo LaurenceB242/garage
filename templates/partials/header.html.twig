@@ -26,11 +26,11 @@
                         </li>
                     {% endif %}
                     <li class="nav-item ms-lg-2">
-                        <a class="btn btn-outline-light btn-sm" href="#">Déconnexion</a>
+                        <a class="btn btn-outline-light btn-sm" href="{{ logout_path() }}">Déconnexion</a>
                     </li>
                 {% else %}
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Connexion</a>
+                        <a class="nav-link" href="{{ path('app_login') }}">Connexion</a>
                     </li>
                     <li class="nav-item ms-lg-2">
                         <a class="btn btn-primary btn-sm" href="#">Inscription</a>

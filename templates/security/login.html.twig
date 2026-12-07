@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+{% set nav_class = 'nav-transparent nav-glass' %}
+
+{% block title %}Connexion{% endblock %}
+{% block body %}
+<section class="page-login bg-light">
+    <div class="container" style="max-width: 440px">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4 text-center">Connexion</h1>
+
+                {% if error %}
+                    <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                {% endif %}
+
+                {% if app.user %}
+                    <div class="alert alert-info">
+                        Connecté en tant que {{ app.user.userIdentifier }}.
+                        <a href="{{ logout_path() }}">Se déconnecter</a>
+                    </div>
+                {% endif %}
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Email</label>
+                        <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="email" maxlength="180" required autofocus>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Mot de passe</label>
+                        <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>
+                    </div>
+
+                    <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+                    <button class="btn btn-primary w-100" type="submit">Se connecter</button>
+                </form>
+            </div>
+        </div>
+
+        <p class="mt-3 text-center small">
+            Pas encore de compte ? <a href="#">Inscription</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

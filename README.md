@@ -129,6 +129,18 @@ d'abord on va crée un controller<br>
 php bin/console make:controller HomeController<br>
 Sa me crée le controller avec un router et une templates avec ma view<br>
 
+Création de formulaire notament pour connexion où inscription <br>
+php bin/console make:form -> pour crée un bête formulaire <br>
+php bin/console make:registration-form -> pour crée un formulaire d'inscription préfait<br>
+php bin/console make:security:form-login -> crée un formulaire de connexion complet<br>
+![connexion form](./docs/connexionForm.png)<br>
+
+Comment marche un formulaire symfo<br>
+On a le formulaire RegistrationFormType.php -> donne la structure du formulaire<br>
+On a le controller RegistrationController.php -> traite le formulaire crée et lit ce qui s'envoie<br>
+On a le template register.html.twig -> il va afficher le formulaire en HTML<br>
+
+
 
 
 
